@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= restaurant.name %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <form action="/favorite/<%= restaurant._id %>" method="POST">
+  <button class="btn btn-danger w-100 mt-3">
+    ❤️ Add to Favorites
+  </button>
+</form>
+
+<script src="/theme.js"></script>
+<button id="themeToggle" class="btn btn-outline-dark m-3">🌙</button>
+
+<div class="container mt-4">
+  <h2><%= restaurant.name %></h2>
+
+  <img src="/images/<%= restaurant.image %>" class="img-fluid mb-3">
+
+  <p><strong>Cuisine:</strong> <%= restaurant.cuisine %></p>
+  <p><strong>Rating:</strong> ⭐ <%= restaurant.rating %></p>
+  <p><strong>Address:</strong> <%= restaurant.address %></p>
+
+  <form action="/favorite/<%= restaurant._id %>" method="POST">
+    <button class="btn btn-danger">❤️ Favorite</button>
+  </form>
+
+  <hr>
+
+  <h4>Reviews</h4>
+  <% if (reviews.length === 0) { %>
+    <p>No reviews yet</p>
+  <% } %>
+
+  <% reviews.forEach(r => { %>
+    <div class="border p-2 mb-2">
+      <strong><%= r.userEmail %></strong>
+      <p>⭐ <%= r.rating %></p>
+      <p><%= r.comment %></p>
+    </div>
+  <% }) %>
+
+  <form action="/restaurant/<%= restaurant._id %>/review" method="POST">
+    <select name="rating" class="form-control mb-2">
+      <option>5</option><option>4</option><option>3</option>
+    </select>
+    <textarea name="comment" class="form-control mb-2"></textarea>
+    <button class="btn btn-primary">Submit</button>
+  </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard - FoodScout</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+<script src="/theme.js"></script>
+<button id="themeToggle" class="btn btn-outline-dark m-3">🌙</button>
+
+<div class="container mt-4">
+
+  <h2 class="fw-bold mb-4 text-danger">Admin Dashboard</h2>
+
+  <div class="row mb-4">
+
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h4>Total Users</h4>
+        <p class="fs-4 fw-bold"><%= totalUsers %></p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h4>Total Restaurants</h4>
+        <p class="fs-4 fw-bold"><%= totalRestaurants %></p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h4>Total Reviews</h4>
+        <p class="fs-4 fw-bold"><%= totalReviews %></p>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow p-3">
+        <h4>Total Favorites</h4>
+        <p class="fs-4 fw-bold"><%= totalFavorites %></p>
+      </div>
+    </div>
+
+  </div>
+
+  <h4 class="mt-4 mb-3">All Restaurants</h4>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Cuisine</th>
+        <th>Rating</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <% restaurants.forEach(r => { %>
+        <tr>
+          <td><%= r.name %></td>
+          <td><%= r.cuisine %></td>
+          <td>⭐ <%= r.rating %></td>
+          <td>
+            <form action="/admin/delete-restaurant/<%= r._id %>" method="POST">
+              <button class="btn btn-danger btn-sm">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+
+    </tbody>
+  </table>
+
+  <a href="/admin/logout" class="btn btn-secondary mt-3">Logout</a>
+
+</div>
+</body>
+</html>

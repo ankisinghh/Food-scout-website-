@@ -1,0 +1,238 @@
+🚩day 1:-
+the very first i need to do was make a folder → folder name foodscout .
+now add the node js into the folder → go terminal make the file correct and select this folder path, after that add 
+cmd code for running the project → npm init -y
+after the package.json file is created
+it's time to  add the rest of other dependeicences and modules  : npm install express mongoose bcrypt jsonwebtoken dotenv ejs cookie-parser multer
+once all the pacage is installed head to the creating the project but before that the above code means let just say 
+to install the packages such as:
+Package Name   | Purpose                                   | Common Use Case
+-----------------------------------------------------------------------------------------------
+express        | Minimalist web application framework      | Foundation for building the web server and defining routes (URLs) [1]
+mongoose       | Elegant MongoDB object modeling tool      | Manages data interactions with a MongoDB NoSQL database; structures how data is saved/retrieved [1]
+bcrypt         | Library for hashing passwords             | Securely stores user passwords by encrypting them before saving in the database
+jsonwebtoken   | Implementation of JSON Web Tokens (JWT)   | Generates and verifies secure tokens for authenticating users and maintaining session state
+dotenv         | Loads environment variables from .env     | Keeps sensitive configuration details (like DB passwords or API keys) separate from main code
+ejs            | Embedded JavaScript templating            | View engine used to generate HTML pages dynamically on the server side
+cookie-parser  | Middleware for parsing cookies            | Reads and manages cookies sent by the client’s browser
+multer         | Middleware for handling multipart/form-data| Handles file uploads (e.g., profile pictures or documents) from web forms [1]
+
+after this install the nodemon code : npm install -g nodemon
+Nodemon is a popular development utility for Node.js applications.The command npm install -g nodemon is used to install the nodemon package globally on your computer. 
+This allows you to use the nodemon command directly from any directory in your terminal.
+once everything done the folder path should look like this:
+
+FoodScout/
+│ package.json
+│ server.js
+│ .env
+│
+├── views/
+│     landing.ejs
+│
+├── public/
+│     ├── css/
+│     │      style.css
+│     ├── js/
+│     └── images/
+now everything is set up now the its time to write the codes in it. (later understand the what the lines of codes means ).
+the very firsr code is created is .env file,then server.js file,landing.ejs file,then style.css file.
+and then we finish up the code by running the code using nodemon server.js command.
+day 1 task is complete from install→ start your project.
+ ok in day 1 there was no such issue so with no trouble shooting details and less 
+ errors to handle wih.
+
+🚩day 2:-
+in todays plan we have to deal with user sign up page(using EJS form),Password Encryption using bcrypt,JWT token generation,Cookie-based authentication
+Dashboard (protected route),MongoDB User Model.
+in this we have to create the user model foer that we need to crate folder models with user.js file.
+
+
+FoodScout/
+│
+│  package.json
+│  package-lock.json
+│  server.js
+│  .env
+│
+├── models/
+│     └── User.js
+│
+├── views/
+│     ├── landing.ejs
+│     ├── signup.ejs
+│     └── login.ejs
+│
+├── public/
+│     ├── css/
+│     │      └── style.css
+│     │
+│     ├── js/
+│     │      └── (empty for now)
+│     │
+│     └── images/
+│            └── (your logo or other images)
+│
+└── node_modules/     ← auto-created after npm install
+new files and folder has added in the foodscout 
+i have to face one trouble shooting with the website whicch is like ones 
+the user sign up its good but when the same user sign up again it shows an error rather than 
+showing the email already exists.
+then again i have to deal with making changes the server.js file in which i have change some lines of codes and 
+rewrite the signup.up ejs 
+🔴 note: 
+before sign up make the login page first then the signup or 
+already have an acc login.
+🚩now day 3:
+in todays task we have to start build the following things:
+✔Restaurant Model (MongoDB)
+✔ Add Restaurant Page (EJS Form)
+✔ Upload Restaurant Images using Multer
+✔ Save data in MongoDB
+✔ List All Restaurants
+✔ View Single Restaurant Page
+and the folder path structure :
+📦 FoodScout
+ ┣ 📂 models
+ ┃ ┣ 📄 User.js
+ ┃ ┗ 📄 Restaurant.js
+ ┣ 📂 views
+ ┃ ┣ 📄 landing.ejs
+ ┃ ┣ 📄 signup.ejs
+ ┃ ┣ 📄 login.ejs
+ ┃ ┣ 📄 add-restaurant.ejs
+ ┃ ┣ 📄 restaurants.ejs
+ ┃ ┗ 📄 restaurant-details.ejs
+ ┣ 📂 public
+ ┃ ┣ 📂 css
+ ┃ ┃ ┗ 📄 style.css
+ ┃ ┣ 📂 js
+ ┃ ┃ ┗ (empty)
+ ┃ ┗ 📂 images
+ ┃    ┗ (restaurant image files)
+ ┣ 📄 server.js
+ ┣ 📄 package.json
+ ┣ 📄 package-lock.json
+ ┗ 📄 .env
+ 
+ also i have install the 🔴multer in my project
+
+ day-4🚩:
+A working dashboard
+✔ Add restaurant page
+✔ View restaurant list
+✔ Restaurant details
+✔ UI working perfectly
+✔ Images showing properly
+
+FoodScout/
+│
+├── server.js
+├── .env
+├── package.json
+│
+├── models/
+│   └── Restaurant.js
+│
+├── views/
+│   ├── landing.ejs
+│   ├── signup.ejs
+│   ├── login.ejs
+│   ├── dashboard.ejs
+│   ├── restaurants.ejs
+│   ├── add-restaurant.ejs
+│   └── restaurant-details.ejs
+│
+├── public/
+│   ├── style.css
+│   └── images/
+│       ├── pizza.jpg
+│       ├── biryani.jpg
+│       ├── burger.jpg
+│       └── noodles.jpg
+│
+└── node_modules/
+day 5🚩: in todays work we will deal with
+Search system
+✔ Filters (rating, cuisine, location)
+✔ User profile page
+✔ Edit/Delete restaurants
+✔ Better UI improvements
+in todays task we have to install npm install compression helmet morgan sharp
+
+npm install compression helmet morgan sharp
+
+FoodScout/
+│── server.js
+│── package.json
+│── package-lock.json
+│── .env
+│── style.css (optional root version, not recommended)
+│── dairy.txt   (your notes)
+│
+├── models/
+│     ├── User.js
+│     └── Restaurant.js
+│
+├── public/
+│     ├── css/
+│     │     └── style.css    ← Main CSS file (Fix colors + UI)
+│     │
+│     ├── images/            ← Uploaded images go here
+│     │     ├── 1764584771445.jpg
+│     │     └── (future uploaded images)
+│     │
+│     ├── js/
+│     │     └── dashboard.js (NEW — animations, interactions)
+│     │
+│     └── icons/             (Optional NEW)
+│           └── svg icons if needed later
+│
+├── views/
+│     ├── landing.ejs
+│     ├── login.ejs
+│     ├── signup.ejs
+│     ├── dashboard.ejs
+│     ├── add-restaurant.ejs
+│     ├── restaurants.ejs
+│     └── restaurant-details.ejs
+│
+└── day5/
+      ├── roadmap.txt         ← NEW (Day 5 tasks summary)
+      ├── ui-plan.md          ← NEW (UI improvements plan)
+      └── components.txt      ← NEW (list reusable HTML components)
+
+day 6🚩:and 7 in Ai Mode Answer
+day 8 :
+FoodScout/
+ ├── models/
+ │    ├── User.js
+ │    ├── Restaurant.js
+ │    └── Favorite.js      ← NEW
+ ├── views/
+ │    ├── profile.ejs       ← NEW
+ │    ├── favorites.ejs     ← NEW
+ │    └── restaurants.ejs
+ ├── server.js
+ └── public/
+      └── style.css
+
+views/restaurants.ejs
+server.js
+public/style.css (optional)
+
+day 9 :
+FoodScout/
+│── models/
+│     └── Restaurant.js
+│
+│── views/
+│     ├── restaurants.ejs
+│     ├── restaurant-details.ejs
+│     ├── edit-restaurant.ejs      ← NEW FILE today
+│
+│── public/
+│     └── images/
+│
+└── server.js
+
